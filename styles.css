@@ -93,7 +93,7 @@ p { margin: 0 0 var(--line); max-width: 34em; }
   font-size: clamp(26px, 3.4vw, 36px);
   line-height: var(--line);
   color: var(--coral-deep);
-  margin: 0 0 var(--line);
+  margin: var(--line) 0 calc(var(--line) * 1.5);
 }
 
 /* The dice: the most saturated thing on the page. */
@@ -132,7 +132,7 @@ p { margin: 0 0 var(--line); max-width: 34em; }
   100% { transform: rotate(var(--tilt)) translateY(var(--lift)) rotateY(360deg); }
 }
 
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 20px; margin-top: calc(var(--line) * 1.5); }
 
 /* A solid button with a darker lip that presses down, as in the game. */
 .chunky {
@@ -145,11 +145,46 @@ p { margin: 0 0 var(--line); max-width: 34em; }
   min-height: 58px;
   box-shadow: 0 4px 0 var(--coral-deep), 0 8px 10px rgba(43, 38, 56, 0.18);
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.08s, box-shadow 0.08s;
 }
 
-a.chunky { display: inline-flex; align-items: center; text-decoration: none; }
+a.chunky { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 a.chunky:hover { color: #fff; }
+
+.chunky .mark { width: 24px; height: 24px; flex: none; margin-top: -3px; }
+
+/* The App Store button asks to be noticed: a band of light crosses it, and every few
+   seconds it fidgets from side to side. */
+.chunky.store { position: relative; overflow: hidden; animation: fidget 4.6s ease-in-out 1.2s infinite; }
+
+.chunky.store::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-160%) rotate(18deg);
+  animation: shimmer 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.chunky.store:hover, .chunky.store:focus-visible { animation-play-state: paused; }
+
+@keyframes shimmer {
+  0%, 62% { transform: translateX(-160%) rotate(18deg); }
+  90%, 100% { transform: translateX(460%) rotate(18deg); }
+}
+
+@keyframes fidget {
+  0%, 84%, 100% { transform: translateX(0) rotate(0); }
+  87% { transform: translateX(-5px) rotate(-1.2deg); }
+  90% { transform: translateX(5px) rotate(1.2deg); }
+  93% { transform: translateX(-4px) rotate(-0.8deg); }
+  96% { transform: translateX(3px) rotate(0.5deg); }
+}
 
 /* The second button on a page is the quiet cream one, as in the game. */
 .chunky.quiet { color: var(--ink); background: #fdf6e3; border-color: rgba(43, 38, 56, 0.08); box-shadow: 0 4px 0 #d1c4ad, 0 8px 10px rgba(43, 38, 56, 0.14); }
@@ -157,7 +192,7 @@ a.chunky:hover { color: #fff; }
 
 .chunky:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--coral-deep), 0 3px 5px rgba(43, 38, 56, 0.18); }
 
-.soon { font-weight: 700; color: var(--ink-soft); margin: 12px 0 0; }
+.soon { font-weight: 700; color: var(--ink-soft); margin: var(--line) 0 0; }
 
 .film { justify-self: end; width: min(100%, 360px); }
 
@@ -226,14 +261,47 @@ section > .wrap > h2 { margin-bottom: var(--line); }
   box-shadow: 0 2px 0 #d1941a;
 }
 
-/* What is in it: a plain list in two columns. */
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
+/* What is in it: each thing under a picture of it. */
+.facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--line) * 1.5) 32px; }
 
-.facts div { padding-bottom: var(--line); }
+.facts img, .facts .drawn {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(43, 38, 56, 0.1), 0 8px 16px rgba(43, 38, 56, 0.12);
+  margin-bottom: calc(var(--line) / 2);
+}
 
-.facts dt { font: 900 24px/var(--line) var(--book); }
+.facts h3 { font-size: 24px; }
 
-.facts dd { margin: 0; max-width: 30em; }
+.facts p { margin: 0; font-size: 17px; }
+
+/* Two pictures that are drawn here, on the game's own paper. */
+.drawn { display: grid; place-content: center; background: #fdf6e3; padding: 18px; }
+
+.drawn.stars p { font: 500 22px/1.45 var(--book); color: var(--ink); max-width: 13em; }
+
+.drawn.stars b { color: var(--coral-deep); letter-spacing: 0.04em; }
+
+.drawn.nots { grid-template-columns: repeat(2, auto); gap: 12px 22px; font: 700 15px/1.2 var(--round); color: var(--ink-soft); }
+
+.drawn.nots span { display: flex; align-items: center; gap: 8px; }
+
+.drawn.nots b {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-content: center;
+  border: 3px solid var(--coral-deep);
+  border-radius: 50%;
+  font: 22px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+/* The line through each one. */
+.drawn.nots b::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 3px; margin-top: -1.5px; background: var(--coral-deep); transform: rotate(-45deg); }
 
 /* Screens. */
 .screens { display: flex; gap: 18px; overflow-x: auto; padding: 0 24px var(--line); margin: 0 -24px; scroll-snap-type: x proximity; }
@@ -249,12 +317,6 @@ section > .wrap > h2 { margin-bottom: var(--line); }
 }
 
 .screens.wide img { border-radius: 20px; }
-
-.promise { background: var(--ink); color: var(--paper); background-image: none; }
-
-.promise a { color: var(--gold); }
-
-.promise ul { margin: 0 0 var(--line); padding-left: 1.1em; max-width: 36em; }
 
 footer { padding: calc(var(--line) * 2) 0; font-size: 16px; color: var(--ink-soft); }
 
@@ -281,6 +343,8 @@ footer p { max-width: 46em; margin-bottom: 0; }
   .film { justify-self: start; width: min(100%, 320px); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--line) 20px; }
   .worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .actions { margin-top: var(--line); }
 }
 
 @media (max-width: 560px) {
@@ -288,6 +352,7 @@ footer p { max-width: 46em; margin-bottom: 0; }
   .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: 1fr; }
   .screens img { height: 400px; }
+  .chunky { font-size: 19px; padding: 18px 20px; }
   .steps { gap: var(--line) 14px; }
   .step h3 { font-size: 22px; }
 }
@@ -295,5 +360,6 @@ footer p { max-width: 46em; margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .die.rolling { animation: none; }
+  .chunky.store, .chunky.store::after { animation: none; }
   .chunky { transition: none; }
 }

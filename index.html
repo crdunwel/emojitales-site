@@ -30,7 +30,7 @@
     <div class="actions">
       <!-- APP STORE LINK: a placeholder until the game is out. Replace every href="#app-store"
            on this page with https://apps.apple.com/app/id6841241509 -->
-      <a class="chunky store" href="#app-store">Get it on the App Store</a>
+      <a class="chunky store" href="#app-store"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45z"/></svg><span>Get it on the App Store</span></a>
       <button class="chunky quiet" type="button" id="roll">Roll the dice</button>
     </div>
     <p class="soon">For iPhone and iPad. Free, with one optional purchase.</p>
@@ -102,14 +102,42 @@
 <section>
   <div class="wrap">
     <h2>What is in it</h2>
-    <dl class="facts">
-      <div><dt>It writes down what you say</dt><dd>Tap Record and the words appear as you speak, in English. Speech becomes text on the device, and the sound is not kept.</dd></div>
-      <div><dt>A hint for every die</dt><dd>The part of the story it is, a sentence starter such as "But one day…", and a question about that picture.</dd></div>
-      <div><dt>Short, medium, or long</dt><dd>Three, five, or seven dice, for a quick story or a longer one.</dd></div>
-      <div><dt>Every story is kept</dt><dd>Finished stories save themselves. Read one again, tell it again, or change its words.</dd></div>
-      <div><dt>Rude words are starred out</dt><dd>Spoken or typed, before a story is shown, saved, or shared.</dd></div>
-      <div><dt>No ads, no accounts, no tracking</dt><dd>Nothing to sign in to, and it works without an internet connection.</dd></div>
-    </dl>
+    <ul class="facts">
+      <li>
+        <img src="/assets/features/record.jpg" alt="A card of words in the game: In a place far from here, everyone came out to watch the comet." loading="lazy" width="640" height="360">
+        <h3>It writes down what you say</h3>
+        <p>Tap Record and the words appear as you speak, in English. Speech becomes text on the device, and the sound is not kept.</p>
+      </li>
+      <li>
+        <img src="/assets/features/hint.jpg" alt="A hint card: Beginning. In a place far from here… Why is everyone near the comet today?" loading="lazy" width="640" height="360">
+        <h3>A hint for every die</h3>
+        <p>The part of the story it is, a way to start the sentence, and a question about that picture.</p>
+      </li>
+      <li>
+        <img src="/assets/features/lengths.jpg" alt="Three buttons: Short, 3 dice. Medium, 5 dice. Long, 7 dice." loading="lazy" width="640" height="360">
+        <h3>Short, medium, or long</h3>
+        <p>Three, five, or seven dice, for a quick story or a longer one.</p>
+      </li>
+      <li>
+        <img src="/assets/features/kept.jpg" alt="Two saved stories on the shelf, each with its world's painting and its dice." loading="lazy" width="640" height="360">
+        <h3>Every story is kept</h3>
+        <p>Finished stories save themselves. Read one again, tell it again, or change its words.</p>
+      </li>
+      <li>
+        <div class="drawn stars" role="img" aria-label="A line of a story with a rude word replaced by stars.">
+          <p>“Oh <b>********</b>,” said the pirate, “that is a big wave.”</p>
+        </div>
+        <h3>Rude words are starred out</h3>
+        <p>Spoken or typed, before a story is shown, saved, or shared.</p>
+      </li>
+      <li>
+        <div class="drawn nots" role="img" aria-label="No ads, no accounts, no tracking, and no internet needed.">
+          <span><b>📣</b>Ads</span><span><b>👤</b>Accounts</span><span><b>📡</b>Tracking</span><span><b>📶</b>Wi-Fi needed</span>
+        </div>
+        <h3>No ads, no accounts, no tracking</h3>
+        <p>Nothing to sign in to, and it works without an internet connection. The <a href="/privacy/">privacy policy</a> is short.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -133,23 +161,11 @@
   </div>
 </section>
 
-<section class="promise">
-  <div class="wrap">
-    <h2>What stays on the device</h2>
-    <ul>
-      <li>The stories, the storyteller's name, and the settings. Emoji Tales does not collect, sell, or share any of it.</li>
-      <li>The voice. Speech is turned into text on the device and the sound is not kept.</li>
-      <li>Sharing a story is a choice. Where the picture goes is up to you and the app you pick.</li>
-    </ul>
-    <p>The whole <a href="/privacy/">privacy policy</a> is short enough to read.</p>
-  </div>
-</section>
-
 <section id="app-store">
   <div class="wrap">
     <h2>Roll the dice. Tell the story.</h2>
     <p>Emoji Tales is on the App Store for iPhone and iPad. It is free to play, with eleven worlds and no ads.</p>
-    <p><a class="chunky store" href="#app-store">Get it on the App Store</a></p>
+    <p><a class="chunky store" href="#app-store"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45z"/></svg><span>Get it on the App Store</span></a></p>
   </div>
 </section>
 
