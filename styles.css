@@ -194,7 +194,7 @@ a.chunky:hover { color: #fff; }
 
 .soon { font-weight: 700; color: var(--ink-soft); margin: var(--line) 0 0; }
 
-.film { justify-self: end; width: min(100%, 360px); }
+.film { justify-self: end; width: min(100%, 470px); }
 
 .step video { cursor: pointer; }
 
@@ -367,6 +367,20 @@ footer p { max-width: 46em; margin-bottom: 0; }
   .actions { flex-direction: column; align-items: stretch; gap: 16px; }
   .chunky { font-size: 20px; padding: 18px 20px; justify-content: center; }
   .soon { text-align: center; }
+
+  /* The first screen of a phone is the name, the dice, and the way in: the name sits a
+     little way down, the buttons sit low, and the last words on the screen say what it
+     is for. */
+  .top { padding-top: 0; gap: calc(var(--line) * 2); }
+  .top > div:first-child {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding-top: clamp(var(--line), 9svh, calc(var(--line) * 3));
+    padding-bottom: 22px;
+  }
+  .top .actions { margin-top: auto; }
   /* On a phone the three steps go one under another, each film at a size that can be watched. */
   .steps { grid-template-columns: 1fr; gap: calc(var(--line) * 2); max-width: 300px; }
   .step h3 { font-size: 24px; }

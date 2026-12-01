@@ -152,6 +152,10 @@ function rule() {
   lines.forEach((line) => { line.style.translate = ""; });
   for (const block of document.querySelectorAll(blocks)) {
     block.style.marginBottom = "";
+    // A column that spreads its own contents (the first screen on a phone) decides its
+    // own spacing; padding its parts would only make it taller than the screen.
+    const around = getComputedStyle(block.parentElement);
+    if (around.display === "flex" && around.flexDirection === "column") continue;
     const end = after(block);
     const short = (RULE - (end % RULE)) % RULE;
     if (short < 0.5 || short > RULE - 0.5) continue;
