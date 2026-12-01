@@ -196,6 +196,8 @@ a.chunky:hover { color: #fff; }
 
 .film { justify-self: end; width: min(100%, 360px); }
 
+.step video { cursor: pointer; }
+
 .film video, .step video {
   width: 100%;
   border-radius: 28px;

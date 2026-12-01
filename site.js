@@ -29,16 +29,68 @@ document.getElementById("roll")?.addEventListener("click", () => {
   dice.forEach((die, index) => setTimeout(() => roll(die), calm ? 0 : index * 90));
 });
 
-// Each of the four short films plays only while it can be seen.
-const films = [...document.querySelectorAll(".step video")];
-if (calm || !("IntersectionObserver" in window)) {
-  films.forEach((film) => { film.controls = true; });
-} else {
-  const watcher = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) entry.target.play().catch(() => { entry.target.controls = true; });
-      else entry.target.pause();
+// Every film starts by itself when it scrolls into view and stops when it leaves.
+//
+// - Nothing is downloaded until a film is about to be seen (the page says preload="none").
+// - It plays muted, which is what lets a browser start it without being asked.
+// - Whoever is watching has the last word: once they pause or play a film themselves,
+//   it stops starting and stopping by itself and does what they chose while it is in view.
+// - With Reduce Motion on, nothing starts by itself; the films wait to be played.
+function selfStarting(film) {
+  let visible = false;
+  let chosen = null;      // true or false once the viewer has played or paused it
+  let ours = false;       // the next play or pause event is one this code caused
+
+  const wanted = () => visible && (chosen ?? !calm);
+  const sync = () => {
+    if (wanted()) {
+      if (!film.paused) return;
+      film.muted = true;
+      ours = true;
+      film.play().catch(() => {
+        // The browser refused to start it: leave it for the viewer to play.
+        ours = false;
+        film.controls = true;
+      });
+    } else if (!film.paused) {
+      ours = true;
+      film.pause();
     }
-  }, { threshold: 0.5 });
-  films.forEach((film) => watcher.observe(film));
+  };
+
+  film.addEventListener("play", () => { if (ours) ours = false; else chosen = true; });
+  film.addEventListener("pause", () => {
+    if (ours) ours = false;
+    // A film that reaches its end pauses by itself; that is not the viewer's choice.
+    else if (!film.ended) chosen = false;
+  });
+
+  // Nothing starts by itself under Reduce Motion, so every film shows its controls.
+  if (calm) film.controls = true;
+
+  // The short films have no controls of their own, so a tap or a key plays and pauses them.
+  if (!film.controls) {
+    film.tabIndex = 0;
+    film.setAttribute("role", "button");
+    const toggle = () => {
+      chosen = film.paused;
+      visible = true;
+      sync();
+    };
+    film.addEventListener("click", toggle);
+    film.addEventListener("keydown", (event) => {
+      if (event.key === " " || event.key === "Enter") { event.preventDefault(); toggle(); }
+    });
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    film.controls = true;
+    return;
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }, { threshold: 0.5 }).observe(film);
 }
+
+document.querySelectorAll("video").forEach(selfStarting);
