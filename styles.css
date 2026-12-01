@@ -212,11 +212,11 @@ section { padding: calc(var(--line) * 2) 0; }
 section > .wrap > h2 { margin-bottom: var(--line); }
 
 /* How a story gets told: four beats, in order. */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: beat; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; counter-reset: beat; max-width: 900px; }
 
 .step { counter-increment: beat; }
 
-.step h3 { display: flex; align-items: center; gap: 10px; margin: var(--line) 0 0; }
+.step h3 { display: flex; align-items: center; gap: 10px; margin: var(--line) 0 0; font-size: clamp(19px, 2.3vw, 27px); white-space: nowrap; }
 
 .step h3::before {
   /* The numbered stone a die sits on in the game. */
@@ -230,8 +230,6 @@ section > .wrap > h2 { margin-bottom: var(--line); }
   font: 800 17px/30px var(--round);
   text-align: center;
 }
-
-.step p { margin: 0; font-size: 17px; line-height: var(--line); }
 
 /* The worlds. */
 .worlds { list-style: none; margin: 0 0 var(--line); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -343,7 +341,7 @@ footer p { max-width: 46em; margin-bottom: 0; }
 @media (max-width: 900px) {
   .top { grid-template-columns: 1fr; gap: var(--line); padding-top: var(--line); }
   .film { justify-self: start; width: min(100%, 320px); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--line) 20px; }
+  .steps { gap: 20px; }
   .worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .actions { margin-top: var(--line); }
@@ -364,8 +362,9 @@ footer p { max-width: 46em; margin-bottom: 0; }
   .actions { flex-direction: column; align-items: stretch; gap: 16px; }
   .chunky { font-size: 20px; padding: 18px 20px; justify-content: center; }
   .soon { text-align: center; }
-  .steps { gap: var(--line) 14px; }
-  .step h3 { font-size: 22px; }
+  /* On a phone the three steps go one under another, each film at a size that can be watched. */
+  .steps { grid-template-columns: 1fr; gap: calc(var(--line) * 1.5); max-width: 300px; }
+  .step h3 { font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
