@@ -361,7 +361,7 @@ footer p { max-width: 46em; margin-bottom: 0; }
   /* On a phone the name fills the width, the dice fill the row, and the buttons stack. */
   .masthead { font-size: 27.5vw; }
   .tagline { font-size: 7.3vw; white-space: nowrap; }
-  .dice { margin-left: 0; margin-right: 6px; margin-top: clamp(0px, calc((100svh - 700px) / 2), calc(var(--line) * 0.6)); }
+  .dice { margin-left: 0; margin-right: 6px; }
   .dice li { flex: 1 1 0; min-width: 0; }
   .die { width: calc(100% + 6px); margin-right: 0; font-size: 10.5vw; }
   .actions { flex-direction: column; align-items: stretch; gap: 16px; }
@@ -380,7 +380,9 @@ footer p { max-width: 46em; margin-bottom: 0; }
     padding-top: clamp(var(--line), 9svh, calc(var(--line) * 3));
     padding-bottom: 22px;
   }
-  .top .actions { margin-top: auto; }
+  /* The dice sit halfway between the words above them and the buttons below. */
+  .top .dice { margin-top: auto; margin-bottom: auto; }
+  .top .actions { margin-top: var(--line); }
   /* On a phone the three steps go one under another, each film at a size that can be watched. */
   .steps { grid-template-columns: 1fr; gap: calc(var(--line) * 2); max-width: 300px; }
   .step h3 { font-size: 24px; }

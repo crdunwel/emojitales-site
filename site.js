@@ -1,4 +1,5 @@
-// The dice roll when pressed, and the short films play while they are on screen.
+// The dice roll when pressed (and by themselves until then), and the short films play
+// while they are on screen.
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const dice = [...document.querySelectorAll(".die")];
@@ -20,14 +21,25 @@ function roll(die) {
   setTimeout(show, 210);
 }
 
+const rollAll = () => dice.forEach((die, index) => setTimeout(() => roll(die), calm ? 0 : index * 90));
+
+// Until somebody rolls them, the dice roll themselves every five seconds, to show that
+// they can. They wait while the page is in the background or the dice are out of sight,
+// and with Reduce Motion on they never start.
+let showing = calm || !dice.length ? 0 : setInterval(() => {
+  if (document.hidden) return;
+  const row = dice[0].getBoundingClientRect();
+  if (row.bottom < 0 || row.top > window.innerHeight) return;
+  rollAll();
+}, 5000);
+const taken = () => { clearInterval(showing); showing = 0; };
+
 dice.forEach((die) => {
-  die.addEventListener("click", () => roll(die));
+  die.addEventListener("click", () => { taken(); roll(die); });
   die.addEventListener("animationend", () => die.classList.remove("rolling"));
 });
 
-document.getElementById("roll")?.addEventListener("click", () => {
-  dice.forEach((die, index) => setTimeout(() => roll(die), calm ? 0 : index * 90));
-});
+document.getElementById("roll")?.addEventListener("click", () => { taken(); rollAll(); });
 
 // Every film starts by itself when it scrolls into view and stops when it leaves.
 //
