@@ -19,7 +19,7 @@
   --book: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --round: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --hand: "Bradley Hand", "Segoe Print", "Marker Felt", cursive;
-  --page: 1080px;
+  --page: 1240px;
 }
 
 * { box-sizing: border-box; }
@@ -50,7 +50,7 @@ a:hover { color: var(--ink); }
 
 h1, h2, h3 { font-family: var(--book); font-weight: 900; margin: 0; letter-spacing: -0.01em; }
 
-h2 { font-size: clamp(34px, 5vw, 50px); line-height: calc(var(--line) * 2); }
+h2 { font-size: 52px; line-height: calc(var(--line) * 2); }
 h3 { font-size: 27px; line-height: var(--line); }
 
 p { margin: 0 0 var(--line); max-width: 34em; }
@@ -93,7 +93,7 @@ p { margin: 0 0 var(--line); max-width: 34em; }
   font-size: clamp(26px, 3.4vw, 36px);
   line-height: var(--line);
   color: var(--coral-deep);
-  margin: var(--line) 0 calc(var(--line) * 1.5);
+  margin: var(--line) 0 var(--line);
 }
 
 /* The dice: the most saturated thing on the page. */
@@ -132,7 +132,7 @@ p { margin: 0 0 var(--line); max-width: 34em; }
   100% { transform: rotate(var(--tilt)) translateY(var(--lift)) rotateY(360deg); }
 }
 
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 20px; margin-top: calc(var(--line) * 1.5); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 20px; margin-top: var(--line); }
 
 /* A solid button with a darker lip that presses down, as in the game. */
 .chunky {
@@ -212,7 +212,7 @@ section { padding: calc(var(--line) * 2) 0; }
 section > .wrap > h2 { margin-bottom: var(--line); }
 
 /* How a story gets told: four beats, in order. */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; counter-reset: beat; max-width: 900px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 6vw, 88px); counter-reset: beat; max-width: 1100px; }
 
 .step { counter-increment: beat; }
 
@@ -232,7 +232,7 @@ section > .wrap > h2 { margin-bottom: var(--line); }
 }
 
 /* The worlds. */
-.worlds { list-style: none; margin: 0 0 var(--line); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.worlds { list-style: none; margin: 0 0 var(--line); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 
 .world { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 3 / 2; background: var(--paper-deep); }
 
@@ -262,7 +262,7 @@ section > .wrap > h2 { margin-bottom: var(--line); }
 }
 
 /* What is in it: each thing under a picture of it. */
-.facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--line) * 1.5) 32px; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--line) * 2) 48px; }
 
 .facts img, .facts .drawn {
   width: 100%;
@@ -270,7 +270,7 @@ section > .wrap > h2 { margin-bottom: var(--line); }
   object-fit: cover;
   border-radius: 16px;
   box-shadow: 0 0 0 1px rgba(43, 38, 56, 0.1), 0 8px 16px rgba(43, 38, 56, 0.12);
-  margin-bottom: calc(var(--line) / 2);
+  margin-bottom: var(--line);
 }
 
 .facts h3 { font-size: 24px; }
@@ -308,7 +308,8 @@ section > .wrap > h2 { margin-bottom: var(--line); }
 
 .screens img {
   flex: none;
-  height: 480px;
+  height: 476px; /* fourteen rules of the page, with its border */
+  box-sizing: border-box;
   width: auto;
   border-radius: 26px;
   border: 6px solid var(--ink);
@@ -330,7 +331,7 @@ footer p { max-width: 46em; margin-bottom: 0; }
 
 .words .back { font-weight: 700; display: inline-block; margin-bottom: var(--line); }
 
-.words h1 { font-size: clamp(40px, 7vw, 62px); line-height: calc(var(--line) * 2); margin-bottom: var(--line); }
+.words h1 { font-size: 56px; line-height: calc(var(--line) * 2); margin-bottom: var(--line); }
 
 .words h2 { font-size: 27px; line-height: var(--line); margin-top: var(--line); }
 
@@ -341,21 +342,25 @@ footer p { max-width: 46em; margin-bottom: 0; }
 @media (max-width: 900px) {
   .top { grid-template-columns: 1fr; gap: var(--line); padding-top: var(--line); }
   .film { justify-self: start; width: min(100%, 320px); }
-  .steps { gap: 20px; }
   .worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .actions { margin-top: var(--line); }
+}
+
+@media (max-width: 700px) {
+  /* Where a heading wraps, each of its lines takes one rule of the page. */
+  h2, .words h1 { font-size: 30px; line-height: var(--line); }
+  section > .wrap > h2 { margin-bottom: var(--line); }
 }
 
 @media (max-width: 560px) {
   body { font-size: 18px; }
   .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: 1fr; }
-  .screens img { height: 400px; }
+  .screens img { height: 408px; }
 
   /* On a phone the name fills the width, the dice fill the row, and the buttons stack. */
   .masthead { font-size: 27.5vw; }
-  .tagline { font-size: 6.7vw; white-space: nowrap; margin-bottom: var(--line); }
+  .tagline { font-size: 6.7vw; white-space: nowrap; }
   .dice { margin-left: 0; margin-right: 6px; }
   .dice li { flex: 1 1 0; min-width: 0; }
   .die { width: calc(100% + 6px); margin-right: 0; font-size: 10.5vw; }
@@ -363,7 +368,7 @@ footer p { max-width: 46em; margin-bottom: 0; }
   .chunky { font-size: 20px; padding: 18px 20px; justify-content: center; }
   .soon { text-align: center; }
   /* On a phone the three steps go one under another, each film at a size that can be watched. */
-  .steps { grid-template-columns: 1fr; gap: calc(var(--line) * 1.5); max-width: 300px; }
+  .steps { grid-template-columns: 1fr; gap: calc(var(--line) * 2); max-width: 300px; }
   .step h3 { font-size: 24px; }
 }
 

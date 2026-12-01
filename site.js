@@ -94,3 +94,89 @@ function selfStarting(film) {
 }
 
 document.querySelectorAll("video").forEach(selfStarting);
+
+// Writing sits on the lines of the page.
+//
+// The page is ruled every 34 pixels, and every block of text has a line height that is a
+// whole number of rules, so once a block's first line sits on a rule all its lines do.
+// Two passes put them there:
+// 1. Things that are not text (films, pictures, dice, buttons) are padded underneath to
+//    a whole number of rules, so whatever follows starts on the grid.
+// 2. Each block of text is then moved, by a few pixels at most, until its first baseline
+//    rests just above a rule. The move is measured, not assumed, so it holds for
+//    whatever typeface the device ends up using.
+const RULE = 34;
+const REST = 3; // how far above the rule a baseline sits, like ink on a line
+const blocks = ".masthead, .dice, .actions, .top, .step video, .worlds, .facts img, .facts .drawn, .screens, p:has(> .chunky)";
+const writing = ".tagline, .soon, h1:not(.masthead), h2, h3, p:not(:has(> .chunky)), .words li, .words .back, footer nav";
+const pen = document.createElement("canvas").getContext("2d");
+
+function firstLetter(element) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const at = node.data.search(/\S/);
+    if (at >= 0 && node.parentElement.closest(".drawn, .world, .chunky") === null) return [node, at];
+  }
+  return null;
+}
+
+function baseline(element) {
+  const found = firstLetter(element);
+  if (!found) return null;
+  const [node, at] = found;
+  const range = document.createRange();
+  range.setStart(node, at);
+  range.setEnd(node, at + 1);
+  const box = range.getClientRects()[0];
+  if (!box) return null;
+  const style = getComputedStyle(node.parentElement);
+  pen.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const descent = pen.measureText("x").fontBoundingBoxDescent;
+  if (!Number.isFinite(descent)) return null;
+  // The box around a letter runs from the top of the typeface to the bottom of its descenders.
+  return box.bottom - descent + window.scrollY;
+}
+
+// Where whatever follows a block begins: the top of the next thing in the flow, or the
+// block's own lower edge when nothing follows it.
+function after(block) {
+  const next = block.nextElementSibling;
+  const edge = block.getBoundingClientRect().bottom + window.scrollY;
+  return next ? Math.max(edge, next.getBoundingClientRect().top + window.scrollY) : edge;
+}
+
+function rule() {
+  // Put the writing back where the layout has it before measuring anything: a moved
+  // line would be mistaken for the place the next block starts.
+  const lines = [...document.querySelectorAll(writing)];
+  lines.forEach((line) => { line.style.translate = ""; });
+  for (const block of document.querySelectorAll(blocks)) {
+    block.style.marginBottom = "";
+    const end = after(block);
+    const short = (RULE - (end % RULE)) % RULE;
+    if (short < 0.5 || short > RULE - 0.5) continue;
+    const edge = block.getBoundingClientRect().bottom + window.scrollY;
+    const own = parseFloat(getComputedStyle(block).marginBottom) || 0;
+    block.style.marginBottom = `${own + short}px`;
+    // Margins that touch swallow one another. If the space did not grow, ask for the
+    // whole gap that is wanted instead.
+    if (Math.abs(after(block) - (end + short)) > 0.5) block.style.marginBottom = `${end - edge + short}px`;
+  }
+  // Read every position first, then move: one pass of layout instead of one per block.
+  const moves = lines.map((line) => {
+    const at = baseline(line);
+    if (at === null) return 0;
+    let move = (RULE - REST - 1 - (at % RULE)) % RULE; // the rule itself is the last pixel of each 34
+    if (move > RULE / 2) move -= RULE;
+    if (move < -RULE / 2) move += RULE;
+    return move;
+  });
+  lines.forEach((line, index) => { if (Math.abs(moves[index]) > 0.25) line.style.translate = `0 ${moves[index].toFixed(2)}px`; });
+}
+
+let ruling = 0;
+const ruleSoon = () => { cancelAnimationFrame(ruling); ruling = requestAnimationFrame(rule); };
+rule();
+window.addEventListener("load", ruleSoon);
+window.addEventListener("resize", ruleSoon);
+document.fonts?.ready.then(ruleSoon);
