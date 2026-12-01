@@ -212,17 +212,19 @@ section > .wrap > h2 { margin-bottom: var(--line); }
   text-shadow: 2px 2px 0 rgba(43, 38, 56, 0.55), 0 2px 12px rgba(43, 38, 56, 0.5);
 }
 
-.world.locked {
-  display: grid;
-  place-content: center;
-  text-align: center;
-  background: var(--ink);
-  color: var(--paper);
-  font: 700 17px/1.35 var(--round);
-  padding: 12px;
+/* A world that comes with Premium says so, in the gold of the game's Premium button. */
+.world em {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font: 700 14px/1 var(--round);
+  font-style: normal;
+  color: var(--ink);
+  background: #ffcc40;
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 0 #d1941a;
 }
-
-.world.locked strong { display: block; font: 900 24px/var(--line) var(--book); color: var(--gold); }
 
 /* What is in it: a plain list in two columns. */
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
