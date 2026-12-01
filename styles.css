@@ -266,7 +266,7 @@ section > .wrap > h2 { margin-bottom: var(--line); }
 
 .facts img, .facts .drawn {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
   border-radius: 16px;
   box-shadow: 0 0 0 1px rgba(43, 38, 56, 0.1), 0 8px 16px rgba(43, 38, 56, 0.12);
@@ -352,7 +352,16 @@ footer p { max-width: 46em; margin-bottom: 0; }
   .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: 1fr; }
   .screens img { height: 400px; }
-  .chunky { font-size: 19px; padding: 18px 20px; }
+
+  /* On a phone the name fills the width, the dice fill the row, and the buttons stack. */
+  .masthead { font-size: 27.5vw; }
+  .tagline { font-size: 6.7vw; white-space: nowrap; margin-bottom: var(--line); }
+  .dice { margin-left: 0; margin-right: 6px; }
+  .dice li { flex: 1 1 0; min-width: 0; }
+  .die { width: calc(100% + 6px); margin-right: 0; font-size: 10.5vw; }
+  .actions { flex-direction: column; align-items: stretch; gap: 16px; }
+  .chunky { font-size: 20px; padding: 18px 20px; justify-content: center; }
+  .soon { text-align: center; }
   .steps { gap: var(--line) 14px; }
   .step h3 { font-size: 22px; }
 }
