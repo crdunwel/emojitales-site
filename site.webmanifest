@@ -1,0 +1,21 @@
+{
+  "name": "Emoji Tales",
+  "short_name": "Emoji Tales",
+  "description": "Emoji Tales is a storytelling dice game for children, on iPhone and iPad. Roll the dice, put the pictures in order, and tell the story they make.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#faf5e6",
+  "theme_color": "#faf5e6",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

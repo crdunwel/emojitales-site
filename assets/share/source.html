@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Share pictures: Emoji Tales</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <!-- The pictures a link to emojitales.app shows when it is shared. Open this page with
+       ?wide (1200 x 630), ?square (1200 x 1200) or ?tall (1000 x 1500) in a window of that
+       size and take a picture of it. The README has the command. -->
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    .card { position: relative; height: 100%; overflow: hidden; }
+    .card .masthead { margin: 0; }
+    .card .tagline { margin: 0; white-space: nowrap; line-height: 1.2; }
+    .card .dice { margin: 0; }
+    .card .die { cursor: default; display: grid; place-items: center; }
+    .phone { position: absolute; border-radius: 9% / 4.2%; border: 10px solid var(--ink); box-shadow: 0 24px 40px rgba(43, 38, 56, 0.3); max-width: none; }
+
+    .words { position: absolute; display: flex; flex-direction: column; width: max-content; }
+    .square .words, .tall .words { left: 50%; transform: translateX(-50%); align-items: center; }
+
+    .wide .words { left: 72px; top: 52px; }
+    .wide .masthead { font-size: 150px; }
+    .wide .tagline { font-size: 42px; margin-top: 30px; }
+    .wide .dice { margin-top: 36px; }
+    .wide .die { width: 100px; font-size: 58px; border-width: 5px; }
+    .wide .phone { width: 330px; right: 150px; top: 54px; transform: rotate(5deg); }
+    .wide .phone.back { right: -40px; top: 150px; transform: rotate(11deg); }
+    .wide .third { display: none; }
+
+    .square .words { top: 64px; }
+    .square .masthead { font-size: 214px; }
+    .square .tagline { font-size: 58px; margin-top: 40px; }
+    .square .dice { margin-top: 48px; }
+    .square .die { width: 142px; font-size: 82px; border-width: 7px; box-shadow: 0 8px 0 #c7c7c7, 0 16px 18px rgba(43, 38, 56, 0.22); }
+    .square .phone { width: 330px; top: 900px; left: 435px; transform: rotate(-3deg); }
+    .square .phone.back { left: 60px; top: 950px; transform: rotate(-9deg); }
+    .square .phone.third { left: 810px; top: 950px; transform: rotate(8deg); }
+
+    .tall .words { top: 96px; }
+    .tall .masthead { font-size: 214px; }
+    .tall .tagline { font-size: 56px; margin-top: 44px; }
+    .tall .dice { margin-top: 56px; }
+    .tall .die { width: 138px; font-size: 80px; border-width: 7px; box-shadow: 0 8px 0 #c7c7c7, 0 16px 18px rgba(43, 38, 56, 0.22); }
+    .tall .phone { width: 400px; top: 880px; left: 300px; transform: rotate(-3deg); }
+    .tall .phone.back { left: -40px; top: 960px; transform: rotate(-10deg); }
+    .tall .phone.third { left: 640px; top: 960px; transform: rotate(9deg); }
+  </style>
+</head>
+<body>
+<div class="card" id="card">
+  <img class="phone back" src="../shots/iphone-order.jpg" alt="">
+  <img class="phone third" src="../shots/iphone-end.jpg" alt="">
+  <img class="phone" src="../shots/iphone-tell.jpg" alt="">
+  <div class="words">
+    <p class="masthead" style="font-family: var(--book); font-weight: 900;"><span>Emoji</span> <span class="marked">Tales</span></p>
+    <p class="tagline">Roll the dice. Tell the story.</p>
+    <ul class="dice">
+      <li><span class="die">🦊</span></li>
+      <li><span class="die">🏝️</span></li>
+      <li><span class="die">🚀</span></li>
+      <li><span class="die">😱</span></li>
+      <li><span class="die">🗝️</span></li>
+    </ul>
+  </div>
+</div>
+<script>document.getElementById("card").classList.add(location.search.slice(1) || "wide");</script>
+</body>
+</html>

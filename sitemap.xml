@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://emojitales.app/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://emojitales.app/assets/share/wide.jpg</image:loc></image:image>
+    <image:image><image:loc>https://emojitales.app/assets/shots/iphone-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://emojitales.app/assets/shots/iphone-worlds.jpg</image:loc></image:image>
+    <image:image><image:loc>https://emojitales.app/assets/shots/iphone-order.jpg</image:loc></image:image>
+    <image:image><image:loc>https://emojitales.app/assets/shots/iphone-tell.jpg</image:loc></image:image>
+    <image:image><image:loc>https://emojitales.app/assets/shots/iphone-end.jpg</image:loc></image:image>
+    <image:image><image:loc>https://emojitales.app/assets/shots/iphone-share.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://emojitales.app/assets/video/emoji-tales.jpg</video:thumbnail_loc>
+      <video:title>Emoji Tales: a story from the first roll to the picture that is shared</video:title>
+      <video:description>Five dice are rolled, put in order, and told as a story, one picture at a time, in Emoji Tales on iPhone.</video:description>
+      <video:content_loc>https://emojitales.app/assets/video/emoji-tales.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://emojitales.app/support/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://emojitales.app/privacy/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+</urlset>

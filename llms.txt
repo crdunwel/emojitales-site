@@ -1,0 +1,33 @@
+# Emoji Tales
+
+> Emoji Tales is a storytelling dice game for children, on iPhone and iPad. Roll the dice, put the pictures in order, and tell the story they make. It is free, with one optional purchase.
+
+## What it is
+
+- A game for children who are learning to tell a story, and for the families and teachers who play with them.
+- The game is three steps: roll the dice, put them in order, tell a story.
+- Each die shows a picture (an emoji). The dice give a story someone, somewhere, something that happens, a feeling, and a thing.
+- A story is short (3 dice), medium (5 dice), or long (7 dice).
+- Every die comes with a hint: which part of the story it is (beginning, middle, or end), a way to start the sentence ("Once upon a time…", "But one day…", "Until finally…"), and a question about its picture.
+- Tap Record and the game writes the story down as it is told. Record listens in English. Speech is turned into text on the device; the sound is not kept and nothing is sent anywhere. Typing always works too.
+- Every finished story saves itself and can be shared as a picture with its dice and its words.
+- Rude words are replaced with a row of stars before a story is shown, saved, or shared.
+
+## Worlds
+
+- Eleven worlds come with the game: Beach, School, Fantasy, Space, Jungle, Pirate, City, Underwater, Desert, Winter, and Valentines. Each has its own pictures, painting, music, and questions.
+- Emoji Tales Premium is one optional purchase, bought once. It adds five more worlds (Camping, Circus, Dinosaurs, Mystery, and Spooky), new worlds in updates, and animated emoji on the dice.
+
+## Facts
+
+- Platforms: iPhone and iPad, iOS 18 and iPadOS 18 or later.
+- Price: free. Emoji Tales Premium is a one-time purchase handled by Apple's App Store; it is not a subscription.
+- Privacy: the game collects nothing. No ads, no accounts, no tracking, no analytics. Stories, the storyteller's name, and settings stay on the device. It works without an internet connection.
+- Language: English.
+- The paintings, music, and sounds were made with AI tools. Animated emoji are from Noto Emoji Animation by Google, used under CC BY 4.0. Emoji Tales is not connected with or endorsed by Apple, Google, or the Unicode Consortium.
+
+## Pages
+
+- [Emoji Tales](https://emojitales.app/): what the game is, short films of the three steps, the worlds, and screens from iPhone and iPad
+- [Support](https://emojitales.app/support/): help with Record, saved stories, Premium, and starred-out words, and how to get in touch
+- [Privacy policy](https://emojitales.app/privacy/): what stays on the device, the microphone, sharing, purchases, and children
