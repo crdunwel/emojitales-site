@@ -148,9 +148,16 @@ p { margin: 0 0 var(--line); max-width: 34em; }
   transition: transform 0.08s, box-shadow 0.08s;
 }
 
+a.chunky { display: inline-flex; align-items: center; text-decoration: none; }
+a.chunky:hover { color: #fff; }
+
+/* The second button on a page is the quiet cream one, as in the game. */
+.chunky.quiet { color: var(--ink); background: #fdf6e3; border-color: rgba(43, 38, 56, 0.08); box-shadow: 0 4px 0 #d1c4ad, 0 8px 10px rgba(43, 38, 56, 0.14); }
+.chunky.quiet:active { box-shadow: 0 1px 0 #d1c4ad, 0 3px 5px rgba(43, 38, 56, 0.14); }
+
 .chunky:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--coral-deep), 0 3px 5px rgba(43, 38, 56, 0.18); }
 
-.soon { font-weight: 700; color: var(--ink-soft); margin: 0; }
+.soon { font-weight: 700; color: var(--ink-soft); margin: 12px 0 0; }
 
 .film { justify-self: end; width: min(100%, 360px); }
 
