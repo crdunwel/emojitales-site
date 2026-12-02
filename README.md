@@ -10,7 +10,7 @@ The website for Emoji Tales, a storytelling dice game for iPhone and iPad. Plain
 - `llms.txt`: the same facts as the pages, in plain Markdown, for AI assistants. Keep it true when the game changes (worlds, price, platforms).
 - `site.webmanifest`: the name and icons for a browser that saves the site.
 - `googlec8c84447af52c29c.html`: proves to Google Search Console that the site is ours. Leave it where it is; removing it loses the verification.
-- `assets/share/`: the pictures a link shows when it is shared: `wide.jpg` (1200 x 630, for most places), `square.jpg` (1200 x 1200), `tall.jpg` (1000 x 1500, for Pinterest). `source.html` is the page they are pictures of.
+- `assets/share/`: the picture a link shows when it is shared is `wide.jpg` (1200 x 630), the only one each page's tags name. Name one picture only: with three in the tags, Messages on iPhone showed all three cut up side by side. `square.jpg` (1200 x 1200) and `tall.jpg` (1000 x 1500) are kept for posting by hand (the tall one suits Pinterest). `source.html` is the page they are pictures of.
 
 Each page's `<head>` has its canonical address, the share tags (Open Graph and X), and structured data (JSON-LD): the app, its film, and the three steps on the home page, and the questions on the support page. There are no ratings in it, because the game has none yet; do not add any that are not real.
 
