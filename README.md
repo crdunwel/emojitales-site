@@ -16,11 +16,7 @@ Each page's `<head>` has its canonical address, the share tags (Open Graph and X
 
 Published with GitHub Pages from the `main` branch. `CNAME` holds the domain.
 
-When the game is out, three things in `index.html`:
-
-- **The App Store link.** The "Get it on the App Store" buttons link to `#app-store`. Replace each `href="#app-store"` with `https://apps.apple.com/app/id6841241509`.
-- **The banner in Safari on iPhone.** Add `<meta name="apple-itunes-app" content="app-id=6841241509">` to the `<head>`.
-- **The structured data.** In the JSON-LD, give the app (`"@id": "https://emojitales.app/#app"`) a `"downloadUrl"` and `"installUrl"` with the App Store address, and add the same address to `llms.txt`.
+The game has been on the App Store since 2 December 2026, at `https://apps.apple.com/app/id6841241509`. That address is in four places: the two "Get it on the App Store" buttons in `index.html`, the `apple-itunes-app` tag in its `<head>` (the banner in Safari on iPhone), the app's `downloadUrl` and `installUrl` in the JSON-LD, and `llms.txt`.
 
 To make the share pictures again after changing `assets/share/source.html`, take a picture of it at each size and save the three as JPEGs over the old ones:
 

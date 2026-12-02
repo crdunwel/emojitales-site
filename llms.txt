@@ -21,6 +21,7 @@
 ## Facts
 
 - Platforms: iPhone and iPad, iOS 18 and iPadOS 18 or later.
+- On the App Store: https://apps.apple.com/app/id6841241509
 - Price: free. Emoji Tales Premium is a one-time purchase handled by Apple's App Store; it is not a subscription.
 - Privacy: the game collects nothing. No ads, no accounts, no tracking, no analytics. Stories, the storyteller's name, and settings stay on the device. It works without an internet connection.
 - Language: English.
